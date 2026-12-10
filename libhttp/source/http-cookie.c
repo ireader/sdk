@@ -49,16 +49,16 @@ struct http_cookie_t* http_cookie_parse(const char* cookie, size_t bytes)
 		if(pn)
 		{
 			*pn = ' '; // replace ';' -> ' '
-			while(isblank(*pn)) --pn;
-			++pn; *pn++ = '\0';
+			while(pn > ck->cookie && isblank(pn[-1])) --pn;
+			*pn++ = '\0';
 			while(isblank(*pn)) ++pn;
 		}
 
 		if(pv && (!pn || pv < pn) )
 		{
 			*pv = ' '; // replace '=' -> ' '
-			while(isblank(*pv)) --pv;
-			++pv; *pv++ = '\0';
+			while(pv > ck->cookie && isblank(pv[-1])) --pv;
+			*pv++ = '\0';
 			while(isblank(*pv)) ++pv;
 
 			if(!ck->name)
